@@ -1,0 +1,46 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {
+            "type": "string"
+        },
+        "apis": {
+            "description": "API 定义数组",
+            "items": {
+                "$ref": "#/definitions/API"
+            },
+            "type": "array"
+        }
+    },
+    "definitions": {
+        "API": {
+            "additionalProperties": false,
+            "properties": {
+                "service": {
+                    "description": "后端服务名称",
+                    "type": "string"
+                },
+                "outputDir": {
+                    "description": "输出目录",
+                    "type": "string"
+                },
+                "path": {
+                    "description": "swagger 路径，可以是本地路径也可以是远端地址",
+                    "type": "string"
+                },
+                "httpPath": {
+                    "description": "全局 http 文件的路径",
+                    "type": "string"
+                },
+                "baseUrl": {
+                    "description": "服务的 baseURL",
+                    "type": "string"
+                }
+            },
+            "required": ["service", "outputDir", "path", "httpPath"],
+            "type": "object"
+        }
+    },
+    "type": "object"
+}
